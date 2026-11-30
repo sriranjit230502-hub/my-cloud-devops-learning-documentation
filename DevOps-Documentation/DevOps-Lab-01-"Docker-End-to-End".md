@@ -216,7 +216,7 @@ curl http://localhost:8080/health
 docker stop sample-app
 ```
 
-### Verify the Applicaion
+### Verify the Application
 
 ```bash
 curl http://localhost:8080
@@ -231,7 +231,7 @@ curl http://localhost:8080
 docker start sample-app
 ```
 
-### Verify the Applicaion
+### Verify the Application
 
 ```bash
 curl http://localhost:8080
