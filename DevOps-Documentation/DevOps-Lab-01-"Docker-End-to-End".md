@@ -20,6 +20,8 @@ sudo usermod -aG docker $USER
 ```bash
 newgrp docker
 ```
+<img width="979" height="158" alt="Docker_01" src="https://github.com/user-attachments/assets/bcd78be8-2b32-42b7-9251-f492e993c0dc" />
+
 
 ### Verify the group membership.
 
@@ -46,6 +48,8 @@ sudo chown -R $USER:$USER /opt/sample-docker-app
 ```bash
 cd /opt/sample-docker-app
 ```
+<img width="983" height="166" alt="Docker_02" src="https://github.com/user-attachments/assets/0fd4e195-7e29-4548-91fa-ce6168fb4966" />
+
 
 ## Step 3: Create the Flask Application
 
@@ -73,6 +77,8 @@ def health():
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
 ```
+<img width="979" height="341" alt="Docker_03" src="https://github.com/user-attachments/assets/1e01c2a6-49a7-4109-86c3-bc04dd33da3d" />
+
 
 ## Step 4: Create the Requirements File
 
@@ -87,6 +93,9 @@ touch requirements.txt
 ```text
 flask==3.1.2
 ```
+
+<img width="979" height="79" alt="Docker_04" src="https://github.com/user-attachments/assets/28e68e65-ba7c-4a90-9bd9-6159251d4c44" />
+
 
 ## Step 5: Create the Dockerfile
 
@@ -114,6 +123,9 @@ EXPOSE 8080
 CMD ["python", "app.py"]
 ```
 
+<img width="980" height="320" alt="Docker_05" src="https://github.com/user-attachments/assets/25327906-fa0d-4243-a5f7-0c42e47048ab" />
+
+
 ## Step 6: Build the Docker Image
 
 ### Build the Docker image using the Dockerfile.
@@ -121,12 +133,16 @@ CMD ["python", "app.py"]
 ```bash
 docker build -t sample-docker-app .
 ```
+<img width="981" height="645" alt="Docker_06" src="https://github.com/user-attachments/assets/6dd181e7-a6a3-43ff-ad2d-4c779acb66e0" />
+
 
 ### List the available Docker images.
 
 ```bash
 docker images
 ```
+<img width="979" height="81" alt="Docker_07" src="https://github.com/user-attachments/assets/febe69bf-8a9a-48e2-9b50-1b1c918933f0" />
+
 
 ## Step 7: Run the Docker Container
 
@@ -143,6 +159,8 @@ docker run -d --name sample-app -p 8080:8080 sample-docker-app
 - `-p 8080:8080`: Maps host port `8080` to container port `8080`.
 - `sample-docker-app`: Specifies the image to run.
 
+<img width="979" height="61" alt="Docker_08" src="https://github.com/user-attachments/assets/beeaeb19-9a88-4a8e-8657-a60084b34ade" />
+
 
 ## Step 8: Verify the Container
 
@@ -157,6 +175,8 @@ docker ps
 ```bash
 docker ps -a
 ```
+<img width="979" height="201" alt="Docker_09" src="https://github.com/user-attachments/assets/58d5470d-4c75-4c1c-90c1-5b7b514dbfb9" />
+
 
 ## Step 9: Verify the application
 
@@ -170,6 +190,9 @@ curl http://localhost:8080
 ```bash
 Hello from Docker!
 ```
+<img width="979" height="43" alt="Docker_10" src="https://github.com/user-attachments/assets/01490e0b-7514-4a88-9bd0-d72b6ebf9d2f" />
+
+<img width="789" height="234" alt="Docker_15" src="https://github.com/user-attachments/assets/b9c983f3-e30f-4c12-a8a8-f65ebab65511" />
 
 
 ### Check the health endpoint:
@@ -183,6 +206,7 @@ curl http://localhost:8080/health
 ```bash
 {"status":"healthy"}
 ```
+<img width="983" height="61" alt="Docker_11" src="https://github.com/user-attachments/assets/d18c6fc5-ffe9-4b99-8c9e-93372879b91c" />
 
 
 ## Step 10: Stop the container
@@ -223,7 +247,9 @@ Hello from Docker!
 
 ```bash
 docker stop sample-app
-``` 
+```
+
+<img width="981" height="180" alt="Docker_12" src="https://github.com/user-attachments/assets/3a40c52c-1823-46da-8843-8aa52be4fc04" />
 
 ## Step 12: Remove the container
 
@@ -237,6 +263,8 @@ docker rm sample-app
 docker rmi sample-docker-app
 ```
 
+<img width="983" height="102" alt="Docker_13" src="https://github.com/user-attachments/assets/eb73d5c7-5a30-4c1e-8616-26bf7e760144" />
+
 ## Step 14: Verify cleanup
 
 
@@ -244,3 +272,5 @@ docker rmi sample-docker-app
 docker ps -a
 docker images
 ```
+
+<img width="978" height="133" alt="Docker_14" src="https://github.com/user-attachments/assets/3561ac1a-d0d5-4a82-9187-18671e9eba91" />
