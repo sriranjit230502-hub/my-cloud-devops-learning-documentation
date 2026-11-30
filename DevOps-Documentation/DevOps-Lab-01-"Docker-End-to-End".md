@@ -165,7 +165,7 @@ docker ps -a
 curl http://localhost:8080
 ```
 
-### Expected output:
+#### Expected output:
 
 ```bash
 Hello from Docker!
@@ -178,17 +178,69 @@ Hello from Docker!
 curl http://localhost:8080/health
 ```
 
-### Expected output:
+#### Expected output:
 
 ```bash
 {"status":"healthy"}
 ```
 
 
-## Step 10: 
+## Step 10: Stop the container
 
-## Step 13: Remove the container
+
+```bash
+docker stop sample-app
+```
+
+### Verify the Applicaion
+
+```bash
+curl http://localhost:8080
+```
+#### Expected Outcome
+
+'nothing'
+
+## Step 11: Start the container
+
+```bash
+docker start sample-app
+```
+
+### Verify the Applicaion
+
+```bash
+curl http://localhost:8080
+```
+
+#### Expected output:
+
+```bash
+Hello from Docker!
+```
+
+### Stop the container
+
+```bash
+docker stop sample-app
+``` 
+
+## Step 12: Remove the container
 
 ```bash
 docker rm sample-app
+```
+
+## Step 13: Remove the Docker image
+
+```bash
+docker rmi sample-docker-app
+```
+
+## Step 14: Verify cleanup
+
+
+```bash
+docker ps -a
+docker images
 ```
