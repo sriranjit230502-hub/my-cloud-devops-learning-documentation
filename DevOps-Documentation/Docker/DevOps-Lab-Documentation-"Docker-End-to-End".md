@@ -28,6 +28,7 @@ newgrp docker
 ```bash
 groups
 ```
+> Membership in the Docker group grants privileges equivalent to root access on the host. Only trusted users should be added to this group.
 
 ## Step 2: Create the Application Directory
 
