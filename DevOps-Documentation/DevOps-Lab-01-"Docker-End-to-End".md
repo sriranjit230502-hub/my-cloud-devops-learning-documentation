@@ -192,7 +192,8 @@ Hello from Docker!
 ```
 <img width="979" height="43" alt="Docker_10" src="https://github.com/user-attachments/assets/01490e0b-7514-4a88-9bd0-d72b6ebf9d2f" />
 
-<img width="789" height="234" alt="Docker_15" src="https://github.com/user-attachments/assets/b9c983f3-e30f-4c12-a8a8-f65ebab65511" />
+<img width="789" height="171" alt="Docker_15" src="https://github.com/user-attachments/assets/8658c009-9160-469e-a54b-ce5a4eaa50b2" />
+
 
 
 ### Check the health endpoint:
