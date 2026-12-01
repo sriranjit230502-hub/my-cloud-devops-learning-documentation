@@ -60,7 +60,7 @@ cd /opt/sample-docker-app
 touch app.py
 ```
 
-#### Add the following code to `app.py`.
+#### Add the following code to [app.py](app.py).
 
 ```python
 from flask import Flask
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ## Step 4: Create the Requirements File
 
-### Create `requirements.txt`.
+### Create [requirements.txt](requirements.txt).
 
 ```bash
 touch requirements.txt
@@ -100,7 +100,7 @@ flask==3.1.2
 
 ## Step 5: Create the Dockerfile
 
-### Create a file named `Dockerfile`.
+### Create a file named [Dockerfile](Dockerfile).
 
 ```bash
 touch Dockerfile
