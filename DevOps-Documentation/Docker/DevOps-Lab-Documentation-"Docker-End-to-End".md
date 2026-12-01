@@ -204,7 +204,7 @@ curl http://localhost:8080/health
 
 #### Expected output:
 
-```bash
+```json
 {"status":"healthy"}
 ```
 <img width="983" height="61" alt="Docker_11" src="https://github.com/user-attachments/assets/d18c6fc5-ffe9-4b99-8c9e-93372879b91c" />
@@ -224,7 +224,9 @@ curl http://localhost:8080
 ```
 #### Expected Outcome
 
-'nothing'
+```bash
+connection failure
+```
 
 ## Step 11: Start the container
 
