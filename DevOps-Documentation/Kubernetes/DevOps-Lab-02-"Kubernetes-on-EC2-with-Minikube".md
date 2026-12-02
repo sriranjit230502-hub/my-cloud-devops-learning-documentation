@@ -283,6 +283,6 @@ minikube delete
 
 - **Do not run as root.** Minikube with the Docker driver fails as root, so `sudo su` is not used.
 - **File ownership.** Files are created with `cat >` instead of `sudo tee`, so they stay owned by your user and `sed -i` works in Step 11.
-- **Service name.** The Service is `hello-service`, so use that name in `kubectl get svc`.
-- **Project path.** Always use `/opt/k8s-project`, not `~/k8s-project`.
-- **Security.** Keep port 8001 restricted to your IP.
+- **Service name.** The Service is `hello-service`, so use that name after `kubectl get`.
+- **Project path.** Always use `/opt/k8s-project`, not `~/k8s-project` in ubuntu instances.
+- **Security.** Keep port 8001 restricted to "My IP".
