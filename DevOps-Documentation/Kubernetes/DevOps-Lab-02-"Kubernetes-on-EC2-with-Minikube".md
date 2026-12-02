@@ -106,7 +106,7 @@ http://<EC2-PUBLIC-IP>:8001/api/v1/namespaces/kubernetes-dashboard/services/http
 
 <img width="1920" height="1050" alt="K8s-09" src="https://github.com/user-attachments/assets/85d5c33b-bfe1-41b5-8a00-e7c6ef777c30" />
 
-## Step 6: Create the Deployment Manifest
+## Step 6: Create the [Deployment](deployment.yaml) Manifest
 
 Go back to Tab 1:
 
@@ -185,7 +185,7 @@ kubectl get pods
 
 A new pod appears within seconds, so the count stays at 3.
 
-## Step 9: Expose the App with a Service
+## Step 9: Expose the App with a [Service](service.yaml)
 
 ```bash
 cat > service.yaml << 'EOF'
