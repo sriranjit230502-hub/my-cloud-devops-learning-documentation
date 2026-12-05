@@ -11,7 +11,7 @@ Update the package repositories and install the required utilities:
 sudo apt-get update -y && sudo apt install zip unzip
 ```
 
-Navigate to `/tmp` and download Prometheus:
+Navigate to `/tmp` and download & extract Prometheus:
 
 ```bash
 cd /tmp
@@ -25,7 +25,7 @@ sudo mv prometheus-3.0.1.linux-amd64 /opt/prometheus
 
 ### Configure Prometheus
 
-Point Prometheus to the target server's IP address by replacing `TARGET_SERVER_IP` with the appropriate IP address.
+> Point Prometheus to the target server's IP address by replacing `TARGET_SERVER_IP` with the appropriate IP address.
 
 Create the configuration file:
 
@@ -53,7 +53,7 @@ cd /opt/prometheus
 ./prometheus --config.file=prometheus.yml
 ```
 
-Alternatively, run Prometheus in the background and redirect its output to a log file:
+> Run Prometheus in the background and redirect its output to a log file:
 
 ```bash
 nohup ./prometheus --config.file=prometheus.yml > /tmp/prometheus.log 2>&1 &
@@ -87,7 +87,7 @@ sudo useradd --system --no-create-home --shell /usr/sbin/nologin loki 2>/dev/nul
 sudo mkdir -p /opt/loki/data/{chunks,rules,wal,tsdb-index,tsdb-cache,compactor}
 ```
 
-### 3. Write the configuration
+### 3. Configure Loki
 
 ```bash
 sudo tee /opt/loki/loki-config.yml > /dev/null << 'EOF'
@@ -131,7 +131,11 @@ schema_config:
         prefix: index_
         period: 24h
 EOF
+```
 
+#### Set ownership:
+
+```bash
 sudo chown -R loki:loki /opt/loki
 ```
 
@@ -177,25 +181,25 @@ sudo systemctl status loki --no-pager
 curl -s localhost:3100/ready
 ```
 
-View live logs:
+#### View live logs:
 
 ```bash
 journalctl -u loki -f
 ```
 
-Restart Loki after configuration changes:
+#### Restart Loki after configuration changes:
 
 ```bash
 sudo systemctl restart loki
 ```
 
-Confirm the metrics endpoint:
+#### Confirm the metrics endpoint:
 
 ```bash
 curl -s localhost:3100/metrics | head
 ```
 
-Alternatively, run Loki in the background:
+#### Run Loki in the background:
 
 ```bash
 cd /opt/loki
@@ -203,9 +207,7 @@ cd /opt/loki
 nohup loki -config.file=/opt/loki/loki-config.yml > /tmp/loki.log 2>&1 &
 ```
 
-Loki does not provide a visual dashboard by itself. Grafana is used to view the collected logs.
-
-Loki is ready when it responds at:
+> Loki does not provide a visual dashboard by itself. Grafana is used to view the collected logs. Loki is ready when it responds at:
 
 ```text
 http://localhost:3100/ready
@@ -215,7 +217,7 @@ http://localhost:3100/ready
 
 ### 1. Add the Grafana key and repository
 
-Install the required packages:
+- Install the required packages:
 
 ```bash
 sudo apt-get install -y apt-transport-https wget gpg
@@ -223,13 +225,13 @@ sudo apt-get install -y apt-transport-https wget gpg
 sudo mkdir -p /etc/apt/keyrings
 ```
 
-Download and add the Grafana GPG key:
+- Download and add the Grafana GPG key:
 
 ```bash
 wget -q -O - https://apt.grafana.com/gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/grafana.gpg > /dev/null
 ```
 
-Add the Grafana repository:
+- Add the Grafana repository:
 
 ```bash
 echo "deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://apt.grafana.com stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
@@ -251,7 +253,7 @@ systemctl status grafana-server
 
 ## Step 4: Web Application Server – Install Node Exporter
 
-Download Node Exporter version 1.10.2:
+- Download Node Exporter version 1.10.2:
 
 ```bash
 cd /tmp
@@ -309,19 +311,19 @@ sudo systemctl status node_exporter --no-pager
 curl -s localhost:9100/metrics | head
 ```
 
-View live logs:
+#### View live logs:
 
 ```bash
 journalctl -u node_exporter -f
 ```
 
-Restart Node Exporter:
+#### Restart Node Exporter:
 
 ```bash
 sudo systemctl restart node_exporter
 ```
 
-Stop Node Exporter:
+#### Stop Node Exporter:
 
 ```bash
 sudo systemctl stop node_exporter
@@ -331,7 +333,7 @@ sudo systemctl stop node_exporter
 
 ### 1. Install the binary
 
-Download Promtail version 3.3.2:
+- Download Promtail version 3.3.2:
 
 ```bash
 cd /tmp
@@ -347,7 +349,7 @@ sudo chmod +x /usr/local/bin/promtail
 
 ### 2. Create the user and directories
 
-The `adm` group allows Promtail to read `/var/log/syslog`.
+> The `adm` group allows Promtail to read `/var/log/syslog`.
 
 ```bash
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin -G adm promtail 2>/dev/null || true
@@ -383,7 +385,7 @@ scrape_configs:
 EOF
 ```
 
-Replace `LOKI_IP` with the private IP address of the monitoring server.
+> Replace `LOKI_IP` with the private IP address of the monitoring server.
 
 ```bash
 sudo sed -i 's/LOKI_IP/13.0.28.154/' /opt/promtail/promtail-config.yml
@@ -424,7 +426,7 @@ sudo systemctl status promtail --no-pager
 
 ## Step 6: Configure Grafana Data Sources
 
-Open Grafana in your browser:
+#### Open Grafana in your browser:
 
 ```text
 http://MONITORING_SERVER_IP:3000
