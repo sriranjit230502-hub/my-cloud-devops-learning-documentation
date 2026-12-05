@@ -1,0 +1,17 @@
+
+[Unit]
+Description=Promtail
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=promtail
+Group=promtail
+Type=simple
+Environment=HOSTNAME=%H
+ExecStart=/usr/local/bin/promtail -config.file=/opt/promtail/promtail-config.yml -config.expand-env=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
