@@ -11,6 +11,8 @@ Update the package repositories and install the required utilities:
 sudo apt-get update -y && sudo apt install zip unzip
 ```
 
+<img width="893" height="941" alt="Grafana-01" src="https://github.com/user-attachments/assets/6f74c0c5-cfcb-4734-ab38-02bf35010728" />
+
 Navigate to `/tmp` and download & extract Prometheus:
 
 ```bash
@@ -22,6 +24,9 @@ tar xvf prometheus-3.0.1.linux-amd64.tar.gz
 
 sudo mv prometheus-3.0.1.linux-amd64 /opt/prometheus
 ```
+
+<img width="881" height="290" alt="Grafana-02" src="https://github.com/user-attachments/assets/ad98d1a6-4eba-4014-9cd1-660e6f460fd0" />
+
 
 ### Configure Prometheus
 
@@ -53,6 +58,9 @@ cd /opt/prometheus
 ./prometheus --config.file=prometheus.yml
 ```
 
+<img width="893" height="941" alt="Grafana-03" src="https://github.com/user-attachments/assets/cb8d0455-4a92-4550-b092-4be0d28df5fd" />
+
+
 > Run Prometheus in the background and redirect its output to a log file:
 
 ```bash
@@ -79,6 +87,8 @@ sudo mv loki-linux-amd64 /usr/local/bin/loki
 sudo chmod +x /usr/local/bin/loki
 ```
 
+<img width="878" height="721" alt="Grafana-04" src="https://github.com/user-attachments/assets/71c72bed-97bb-45ec-bc97-aa8d258bd00a" />
+
 ### 2. Create user and directories
 
 ```bash
@@ -86,6 +96,9 @@ sudo useradd --system --no-create-home --shell /usr/sbin/nologin loki 2>/dev/nul
 
 sudo mkdir -p /opt/loki/data/{chunks,rules,wal,tsdb-index,tsdb-cache,compactor}
 ```
+
+<img width="871" height="259" alt="Grafana-05" src="https://github.com/user-attachments/assets/d1d5fbcb-8a6c-4c65-b2a5-4ada1195b995" />
+
 
 ### 3. Configure Loki
 
@@ -139,6 +152,8 @@ EOF
 sudo chown -R loki:loki /opt/loki
 ```
 
+<img width="811" height="873" alt="Grafana-06" src="https://github.com/user-attachments/assets/cd28055d-b4c0-4272-9206-81e517e72484" />
+
 ### 4. Validate the configuration
 
 ```bash
@@ -181,6 +196,8 @@ sudo systemctl status loki --no-pager
 curl -s localhost:3100/ready
 ```
 
+<img width="811" height="873" alt="Grafana-07" src="https://github.com/user-attachments/assets/25b69d43-3ee9-4538-b6d2-b46d565cb732" />
+
 #### View live logs:
 
 ```bash
@@ -198,6 +215,7 @@ sudo systemctl restart loki
 ```bash
 curl -s localhost:3100/metrics | head
 ```
+<img width="893" height="873" alt="Grafana-08" src="https://github.com/user-attachments/assets/ec8e1b85-7383-43b8-9ade-1f7289d3dd74" />
 
 #### Run Loki in the background:
 
@@ -225,6 +243,8 @@ sudo apt-get install -y apt-transport-https wget gpg
 sudo mkdir -p /etc/apt/keyrings
 ```
 
+<img width="877" height="377" alt="Grafana-09" src="https://github.com/user-attachments/assets/94ab1409-abf8-40d9-bd2e-3282b32efcb4" />
+
 - Download and add the Grafana GPG key:
 
 ```bash
@@ -251,6 +271,10 @@ sudo systemctl enable --now grafana-server
 systemctl status grafana-server
 ```
 
+<img width="878" height="500" alt="Grafana-10" src="https://github.com/user-attachments/assets/0d0269fe-19f4-46b5-917d-266895f8023c" />
+
+<img width="881" height="334" alt="Grafana-11" src="https://github.com/user-attachments/assets/fe5ba762-4718-4871-916f-6276bc026a82" />
+
 ## Step 4: Web Application Server – Install Node Exporter
 
 - Download Node Exporter version 1.10.2:
@@ -266,6 +290,8 @@ sudo mv node_exporter-1.10.2.linux-amd64/node_exporter /usr/local/bin/
 
 sudo chmod +x /usr/local/bin/node_exporter
 ```
+
+<img width="876" height="238" alt="Grafana-12" src="https://github.com/user-attachments/assets/5f7c753e-dbc3-4c45-8ba2-c8f5a9cd286d" />
 
 ### 1. Create the service user
 
@@ -304,6 +330,8 @@ sudo systemctl enable --now node_exporter
 
 sudo systemctl status node_exporter --no-pager
 ```
+
+<img width="876" height="796" alt="Grafana-13" src="https://github.com/user-attachments/assets/2c8fd57f-d877-4d19-999f-213b458508a1" />
 
 ### 4. Verify
 
@@ -347,6 +375,8 @@ sudo mv promtail-linux-amd64 /usr/local/bin/promtail
 sudo chmod +x /usr/local/bin/promtail
 ```
 
+<img width="882" height="174" alt="Grafana-14" src="https://github.com/user-attachments/assets/1714ba7d-d99f-4f9f-9d94-db76bb9f353b" />
+
 ### 2. Create the user and directories
 
 > The `adm` group allows Promtail to read `/var/log/syslog`.
@@ -358,6 +388,8 @@ sudo mkdir -p /opt/promtail
 
 sudo chown -R promtail:promtail /opt/promtail
 ```
+
+<img width="878" height="211" alt="Grafana-15" src="https://github.com/user-attachments/assets/d081b04c-6327-4019-ad2b-5b0f39f34c65" />
 
 ### 3. Create the Promtail configuration
 
@@ -424,6 +456,8 @@ sudo systemctl enable --now promtail
 sudo systemctl status promtail --no-pager
 ```
 
+<img width="893" height="1040" alt="Grafana-16" src="https://github.com/user-attachments/assets/cc6aa55d-8f1d-43d0-beb4-efb328199888" />
+
 ## Step 6: Configure Grafana Data Sources
 
 #### Open Grafana in your browser:
@@ -432,7 +466,13 @@ sudo systemctl status promtail --no-pager
 http://MONITORING_SERVER_IP:3000
 ```
 
+<img width="836" height="968" alt="Grafana-17" src="https://github.com/user-attachments/assets/a0c8295b-6d5f-458f-bad1-e2558b299f4c" />
+
 ### Add Prometheus as a data source
+
+<img width="1542" height="968" alt="Grafana-18" src="https://github.com/user-attachments/assets/d96718d7-1a2c-4767-ada3-598481c59726" />
+
+<img width="1542" height="968" alt="Grafana-19" src="https://github.com/user-attachments/assets/b630df77-aaec-4e38-bda2-83c79576234b" />
 
 1. Navigate to **Connections → Data sources**.
 2. Click **Add data source**.
@@ -442,10 +482,17 @@ http://MONITORING_SERVER_IP:3000
    ```text
    http://localhost:9090
    ```
+<img width="1542" height="968" alt="Grafana-20" src="https://github.com/user-attachments/assets/33cdb968-a1ed-41b8-8640-287152b668d8" />
 
 5. Click **Save & test**.
 
+<img width="1542" height="968" alt="Grafana-21" src="https://github.com/user-attachments/assets/c75857e7-128e-4fd3-840e-278c3187250c" />
+
 ### Add Loki as a data source
+
+<img width="1542" height="968" alt="Grafana-22" src="https://github.com/user-attachments/assets/6b8925b0-fa39-4588-9555-48cc9d14e302" />
+
+<img width="1542" height="968" alt="Grafana-23" src="https://github.com/user-attachments/assets/f4eff731-a4df-43d2-b2f6-fffa95ee2599" />
 
 1. Navigate to **Connections → Data sources**.
 2. Click **Add data source**.
@@ -455,5 +502,19 @@ http://MONITORING_SERVER_IP:3000
    ```text
    http://localhost:3100
    ```
+   
+<img width="1542" height="968" alt="Grafana-24" src="https://github.com/user-attachments/assets/d49de5a0-437e-4731-8fe9-ace3f61b5402" />
 
 5. Click **Save & test**.
+
+<img width="1542" height="968" alt="Grafana-25" src="https://github.com/user-attachments/assets/70140abb-3260-4bfb-851a-77ff2f2e9460" />
+
+***
+
+***
+
+<img width="1920" height="1050" alt="Grafana-26" src="https://github.com/user-attachments/assets/6b98568c-aba5-4e3a-9862-29e98c8d6368" />
+
+***
+
+
