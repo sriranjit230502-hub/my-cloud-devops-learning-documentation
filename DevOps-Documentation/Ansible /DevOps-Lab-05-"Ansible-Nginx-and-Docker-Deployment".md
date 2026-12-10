@@ -1,0 +1,436 @@
+
+# Ansible Nginx and Docker Deployment Lab
+
+## 1. Launch 3 Servers
+
+Launch the following three EC2 instances:
+
+1. Ansible Server
+2. Webserver 1
+3. Webserver 2
+
+### Server Configuration
+
+- Use the same security group and key pair for all three servers.
+- Instance specifications: 2 CPU and 2 GB RAM.
+- Storage: 20 GB.
+- Assign a public IP address to all three servers.
+
+## 2. Ansible Server Setup
+
+On the Ansible server, execute:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+sudo apt install tree ansible -y
+ansible --version
+```
+
+### Generate SSH Key
+
+```bash
+cd /opt
+ssh-keygen -t ed25519 -f ~/.ssh/ansible_key -N ""
+cat ~/.ssh/ansible_key.pub
+```
+
+Create the PEM file and set its permissions:
+
+```bash
+sudo nano web.pem
+sudo chown -R $USER:$USER web.pem && chmod 600 web.pem
+```
+
+Copy the generated public key to both webservers:
+
+```bash
+ssh -i /opt/web.pem ubuntu@65.2.80.196 "echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA2Vz4oETPp+BzldBP94n916RHjPP5lcrWoRvQvm5/l/ ubuntu@ip-13-0-17-103' >> ~/.ssh/authorized_keys"
+```
+
+```bash
+ssh -i /opt/web.pem ubuntu@13.201.190.107 "echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA2Vz4oETPp+BzldBP94n916RHjPP5lcrWoRvQvm5/l/ ubuntu@ip-13-0-17-103' >> ~/.ssh/authorized_keys"
+```
+
+Verify the authorized keys:
+
+```bash
+ssh -i /opt/web.pem ubuntu@65.2.80.196 "cat ~/.ssh/authorized_keys"
+ssh -i /opt/web.pem ubuntu@13.201.190.107 "cat ~/.ssh/authorized_keys"
+```
+
+Configure SSH:
+
+```bash
+cat >> ~/.ssh/config << 'EOF'
+Host 65.2.80.196
+User ubuntu
+IdentityFile ~/.ssh/ansible_key
+
+Host 13.201.190.107
+User ubuntu
+IdentityFile ~/.ssh/ansible_key
+EOF
+
+chmod 600 ~/.ssh/config
+```
+
+Test the SSH connection:
+
+```bash
+ssh ubuntu@65.2.80.196
+```
+
+## 3. Control Machine Setup
+
+Create the project directory structure:
+
+```bash
+mkdir -p projects/ansible-nginx-docker-lab/{group_vars,roles/{common,docker,app,nginx}/{tasks,handlers,templates}}
+
+cd projects/ansible-nginx-docker-lab
+```
+
+Create the required files:
+
+```bash
+touch ansible.cfg
+touch inventory.ini
+touch requirements.yml
+touch site.yml
+touch group_vars/all.yml
+touch roles/common/tasks/main.yml
+touch roles/docker/tasks/main.yml
+touch roles/app/tasks/main.yml
+touch roles/nginx/tasks/main.yml
+touch roles/nginx/handlers/main.yml
+touch roles/nginx/templates/app.conf.j2
+```
+
+## 4. Create the Configuration Files
+
+### ansible.cfg
+
+`ansible.cfg` is the main configuration file for Ansible. It tells Ansible how to behave when you run commands or execute playbooks.
+
+Without this file, Ansible uses its default settings. By creating `ansible.cfg`, we can customize Ansible for our project.
+
+```ini
+[defaults]
+inventory = inventory.ini
+remote_user = ubuntu
+host_key_checking = False
+retry_files_enabled = False
+roles_path = roles
+deprecation_warnings = False
+
+[privilege_escalation]
+become = True
+become_method = sudo
+become_ask_pass = False
+```
+
+### inventory.ini
+
+Ansible uses an inventory file to identify the remote servers it needs to manage.
+
+For our Ansible Nginx and Docker project, we have two AWS EC2 instances.
+
+The inventory file tells Ansible:
+- Which servers to connect to.
+- The IP addresses of the servers.
+- The SSH username.
+- Which SSH private key to use.
+- Which servers belong to a particular group.
+
+```ini
+[web]
+web1 ansible_host=65.2.80.196 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/ansible_key
+web2 ansible_host=13.201.190.107 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/ansible_key
+
+[web:vars]
+ansible_python_interpreter=/usr/bin/python3
+```
+
+### requirements.yml
+
+```yaml
+---
+collections:
+  - name: community.docker
+  - name: community.general
+```
+
+### site.yml
+
+```yaml
+---
+- name: Configure web host with Docker, Nginx and a demo app
+  hosts: web
+  become: true
+  roles:
+    - role: common
+      tags: [common]
+    - role: docker
+      tags: [docker]
+    - role: app
+      tags: [app]
+    - role: nginx
+      tags: [nginx]
+```
+
+## 5. group_vars/all.yml
+
+In Ansible, `group_vars` is a directory used to store variables for groups of servers.
+
+The `all.yml` file contains variables that are available to all servers in the Ansible inventory.
+
+Instead of defining the same variables repeatedly in different playbooks and roles, we can define them in one place.
+
+Create the required directories:
+
+```bash
+mkdir -p group_vars host_vars roles/common/tasks roles/docker/tasks roles/app/tasks roles/nginx/tasks roles/nginx/handlers roles/nginx/templates
+```
+
+Create the variables file:
+
+```yaml
+---
+app_name: demo-app
+app_image: "nginxdemos/hello:latest"
+app_container_port: 8080
+app_internal_port: 80
+nginx_server_name: "_"
+nginx_listen_port: 80
+```
+
+Check the variable:
+
+```bash
+ansible web -m debug -a "var=app_image"
+```
+
+## 6. Common Role
+
+Create `roles/common/tasks/main.yml`:
+
+```yaml
+---
+- name: Update apt package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Install base utility packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+      - lsb-release
+      - python3-pip
+    state: present
+  when: ansible_facts['os_family'] == "Debian"
+```
+
+## 7. Docker Role
+
+Create `roles/docker/tasks/main.yml`:
+
+```yaml
+---
+- name: Ensure /etc/apt/keyrings directory exists
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+
+- name: Add Docker's official GPG key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: /etc/apt/keyrings/docker.asc
+    mode: "0644"
+  register: docker_key
+
+- name: Add Docker apt repository
+  ansible.builtin.apt_repository:
+    repo: >-
+      deb [arch={{ 'amd64' if ansible_facts['architecture'] == 'x86_64' else ansible_facts['architecture'] }}
+      signed-by=/etc/apt/keyrings/docker.asc]
+      https://download.docker.com/linux/ubuntu {{ ansible_facts['distribution_release'] }} stable
+    state: present
+    filename: docker
+
+- name: Install Docker Engine and CLI tools
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+
+- name: Ensure Docker service is running and enabled
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Add remote_user to the docker group
+  ansible.builtin.user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: true
+
+- name: Install Docker SDK for Python
+  ansible.builtin.apt:
+    name: python3-docker
+    state: present
+```
+
+## 8. Application Role
+
+Create `roles/app/tasks/main.yml`:
+
+```yaml
+---
+- name: Pull the demo application image
+  community.docker.docker_image:
+    name: "{{ app_image }}"
+    source: pull
+
+- name: Run the demo application container
+  community.docker.docker_container:
+    name: "{{ app_name }}"
+    image: "{{ app_image }}"
+    state: started
+    restart_policy: unless-stopped
+    published_ports:
+      - "127.0.0.1:{{ app_container_port }}:{{ app_internal_port }}"
+```
+
+## 9. Nginx Role - Tasks
+
+Create `roles/nginx/tasks/main.yml`:
+
+```yaml
+---
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Ensure nginx service is running and enabled
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Remove the default nginx site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Deploy reverse-proxy site config
+  ansible.builtin.template:
+    src: app.conf.j2
+    dest: /etc/nginx/sites-available/{{ app_name }}.conf
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable the site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/{{ app_name }}.conf
+    dest: /etc/nginx/sites-enabled/{{ app_name }}.conf
+    state: link
+  notify: Reload nginx
+
+- name: Allow HTTP through ufw (if ufw is active)
+  community.general.ufw:
+    rule: allow
+    port: "{{ nginx_listen_port }}"
+    proto: tcp
+  when: ansible_facts['services'] is defined and 'ufw.service' in ansible_facts['services']
+  ignore_errors: true
+```
+
+## 10. Nginx Role - Handler
+
+Create `roles/nginx/handlers/main.yml`:
+
+```yaml
+---
+- name: Reload nginx
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded
+```
+
+## 11. Nginx Role - Template
+
+Create `roles/nginx/templates/app.conf.j2`:
+
+```nginx
+server {
+    listen {{ nginx_listen_port }};
+    server_name {{ nginx_server_name }};
+
+    location / {
+        proxy_pass http://127.0.0.1:{{ app_container_port }};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+## 12. Install Collections and Test
+
+Install the required Ansible collections:
+
+```bash
+ansible-galaxy collection install -r requirements.yml
+```
+
+Check playbook syntax:
+
+```bash
+ansible-playbook site.yml --syntax-check
+```
+
+Check changed Ansible configuration:
+
+```bash
+ansible-config dump --only-changed
+```
+
+List inventory:
+
+```bash
+ansible-inventory --list
+```
+
+Test connectivity to the webservers:
+
+```bash
+ansible web -m ping
+```
+
+## 13. Run the Playbook
+
+Execute the playbook:
+
+```bash
+ansible-playbook site.yml
+```
+
+## 14. Verify the Deployment
+
+Paste the public IP addresses of the managed nodes (webservers) into the browser's URL address bar to verify the setup and configuration.
