@@ -1,0 +1,14 @@
+
+---
+- name: Configure web host with Docker, Nginx and a demo app
+  hosts: web
+  become: true
+  roles:
+    - role: common
+      tags: [common]
+    - role: docker
+      tags: [docker]
+    - role: app
+      tags: [app]
+    - role: nginx
+      tags: [nginx]
