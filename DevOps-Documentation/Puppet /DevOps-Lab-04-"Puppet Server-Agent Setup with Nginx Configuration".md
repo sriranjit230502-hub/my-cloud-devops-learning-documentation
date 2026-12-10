@@ -169,7 +169,7 @@ sudo puppet config print codedir
 
 sudo puppet config print environmentpath
 ```
-
+<img width="952" height="957" alt="Puppet-D-01" src="https://github.com/user-attachments/assets/858aed9d-4a8d-4e02-b375-f4a3fd3faa33" />
 
 ## Step 5: Final Output Validation (Agent 1 & 2)
 
@@ -178,3 +178,13 @@ sudo puppet config print environmentpath
 ```bash
 sudo puppet agent --test
 ```
+
+<img width="952" height="363" alt="Puppet-D-03" src="https://github.com/user-attachments/assets/6176c68c-6310-4e5f-a9bb-ac9393dfa946" />
+
+<img width="952" height="360" alt="Puppet-D-02" src="https://github.com/user-attachments/assets/d70a9a81-ccfe-42a5-95d9-c7d511e2f4dc" />
+
+***
+
+<img width="968" height="963" alt="Puppet-E-01" src="https://github.com/user-attachments/assets/bcf3afc0-44a2-477d-b7dd-d8132ff22cad" />
+
+***
