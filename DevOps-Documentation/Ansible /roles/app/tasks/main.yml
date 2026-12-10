@@ -1,0 +1,17 @@
+
+roles/app/tasks/main.yml:
+
+---
+- name: Pull the demo application image
+  community.docker.docker_image:
+    name: "{{ app_image }}"
+    source: pull
+
+- name: Run the demo application container
+  community.docker.docker_container:
+    name: "{{ app_name }}"
+    image: "{{ app_image }}"
+    state: started
+    restart_policy: unless-stopped
+    published_ports:
+      - "127.0.0.1:{{ app_container_port }}:{{ app_internal_port }}"
