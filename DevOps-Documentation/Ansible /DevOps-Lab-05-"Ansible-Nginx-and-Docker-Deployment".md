@@ -87,6 +87,7 @@ Test the SSH connection:
 ```bash
 ssh ubuntu@65.2.80.196
 ```
+<img width="759" height="410" alt="Ansible-07" src="https://github.com/user-attachments/assets/ca29fe82-15fa-494c-9014-69641d425501" />
 
 ## 3. Control Machine Setup
 
@@ -97,6 +98,7 @@ mkdir -p projects/ansible-nginx-docker-lab/{group_vars,roles/{common,docker,app,
 
 cd projects/ansible-nginx-docker-lab
 ```
+<img width="937" height="440" alt="Ansible-08" src="https://github.com/user-attachments/assets/4ebfcc4d-a0ce-4d8f-bfa8-836bb710e743" />
 
 Create the required files:
 
@@ -113,6 +115,7 @@ touch roles/nginx/tasks/main.yml
 touch roles/nginx/handlers/main.yml
 touch roles/nginx/templates/app.conf.j2
 ```
+<img width="937" height="472" alt="Ansible-09" src="https://github.com/user-attachments/assets/b2bfdf19-f756-41e2-a4d8-9e70673d9f28" />
 
 ## 4. Create the Configuration Files
 
@@ -167,6 +170,7 @@ collections:
   - name: community.docker
   - name: community.general
 ```
+<img width="938" height="599" alt="Ansible-10" src="https://github.com/user-attachments/assets/56801770-8c3f-4cf3-96c7-b1c9690ada94" />
 
 ### site.yml
 
@@ -217,6 +221,7 @@ Check the variable:
 ```bash
 ansible web -m debug -a "var=app_image"
 ```
+<img width="936" height="757" alt="Ansible-11" src="https://github.com/user-attachments/assets/e1cbe4e3-c140-4f01-acd9-35dd56729496" />
 
 ## 6. Common Role
 
@@ -241,6 +246,7 @@ Create `roles/common/tasks/main.yml`:
     state: present
   when: ansible_facts['os_family'] == "Debian"
 ```
+<img width="930" height="420" alt="Ansible-12" src="https://github.com/user-attachments/assets/31006ce7-60c6-4420-9abe-7c660150f52c" />
 
 ## 7. Docker Role
 
@@ -297,6 +303,7 @@ Create `roles/docker/tasks/main.yml`:
     name: python3-docker
     state: present
 ```
+<img width="799" height="857" alt="Ansible-13" src="https://github.com/user-attachments/assets/60dc90ef-2353-46f8-bd64-02c86a962eab" />
 
 ## 8. Application Role
 
@@ -318,6 +325,7 @@ Create `roles/app/tasks/main.yml`:
     published_ports:
       - "127.0.0.1:{{ app_container_port }}:{{ app_internal_port }}"
 ```
+<img width="748" height="337" alt="Ansible-14" src="https://github.com/user-attachments/assets/07f85e30-5352-4de1-a36e-f20f942d7e4c" />
 
 ## 9. Nginx Role - Tasks
 
@@ -365,6 +373,7 @@ Create `roles/nginx/tasks/main.yml`:
   when: ansible_facts['services'] is defined and 'ufw.service' in ansible_facts['services']
   ignore_errors: true
 ```
+<img width="841" height="851" alt="Ansible-15" src="https://github.com/user-attachments/assets/7e589407-2976-4a47-a4e1-f460d0ec6ca9" />
 
 ## 10. Nginx Role - Handler
 
@@ -397,6 +406,7 @@ server {
     }
 }
 ```
+<img width="726" height="439" alt="Ansible-16" src="https://github.com/user-attachments/assets/741bd82d-141a-450f-bc4f-b04dad667c0f" />
 
 ## 12. Install Collections and Test
 
@@ -417,6 +427,7 @@ Check changed Ansible configuration:
 ```bash
 ansible-config dump --only-changed
 ```
+<img width="938" height="440" alt="Ansible-17" src="https://github.com/user-attachments/assets/df706c7c-36db-4661-aaa5-6c4597c7717b" />
 
 List inventory:
 
@@ -429,6 +440,9 @@ Test connectivity to the webservers:
 ```bash
 ansible web -m ping
 ```
+<img width="566" height="755" alt="Ansible-18" src="https://github.com/user-attachments/assets/f6fda611-44cd-4798-9be5-dda4986bb49b" />
+
+<img width="838" height="841" alt="Ansible-19" src="https://github.com/user-attachments/assets/2802ae07-275e-4148-a94f-20698f99dadb" />
 
 ## 13. Run the Playbook
 
@@ -437,7 +451,13 @@ Execute the playbook:
 ```bash
 ansible-playbook site.yml
 ```
+<img width="838" height="841" alt="Ansible-19" src="https://github.com/user-attachments/assets/06949a41-eea7-40e2-9d91-170ae03d2ea8" />
+
+<img width="863" height="793" alt="Ansible-20" src="https://github.com/user-attachments/assets/a45ecb8f-3edc-450f-b820-8ff06a75ed83" />
 
 ## 14. Verify the Deployment
 
 Paste the public IP addresses of the managed nodes (webservers) into the browser's URL address bar to verify the setup and configuration.
+
+<img width="1920" height="1080" alt="Ansible-21" src="https://github.com/user-attachments/assets/0927ea2c-c911-401d-b6a9-6a5b832d78f2" />
+
