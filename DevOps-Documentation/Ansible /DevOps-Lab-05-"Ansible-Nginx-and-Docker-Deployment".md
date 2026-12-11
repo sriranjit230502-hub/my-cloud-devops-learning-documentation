@@ -5,9 +5,7 @@
 
 Launch the following three EC2 instances:
 
-1. Ansible Server
-2. Webserver 1
-3. Webserver 2
+1. Ansible Server 2. Webserver-1 3. Webserver-2
 
 ### Server Configuration
 
@@ -26,6 +24,11 @@ sudo apt upgrade -y
 sudo apt install tree ansible -y
 ansible --version
 ```
+<img width="1917" height="954" alt="Ansible-01" src="https://github.com/user-attachments/assets/a3ad6f41-c7c4-46c3-b368-4a1823444d76" />
+
+<img width="713" height="659" alt="Ansible-02" src="https://github.com/user-attachments/assets/b23db4e2-5eba-4982-9dab-6ae918cb1cb0" />
+
+<img width="935" height="630" alt="Ansible-03" src="https://github.com/user-attachments/assets/c3be4396-8ad6-44c5-abea-470ab99cd851" />
 
 ### Generate SSH Key
 
@@ -41,6 +44,7 @@ Create the PEM file and set its permissions:
 sudo nano web.pem
 sudo chown -R $USER:$USER web.pem && chmod 600 web.pem
 ```
+<img width="945" height="699" alt="Ansible-04" src="https://github.com/user-attachments/assets/5ceb0244-8a03-46d4-a363-2818382a69ea" />
 
 Copy the generated public key to both webservers:
 
@@ -58,6 +62,9 @@ Verify the authorized keys:
 ssh -i /opt/web.pem ubuntu@65.2.80.196 "cat ~/.ssh/authorized_keys"
 ssh -i /opt/web.pem ubuntu@13.201.190.107 "cat ~/.ssh/authorized_keys"
 ```
+<img width="938" height="428" alt="Ansible-05" src="https://github.com/user-attachments/assets/25676443-f63d-4bba-9ea6-4393bc107604" />
+
+<img width="672" height="851" alt="Ansible-06" src="https://github.com/user-attachments/assets/a36d4b92-366a-4697-87fd-1afea02d0491" />
 
 Configure SSH:
 
