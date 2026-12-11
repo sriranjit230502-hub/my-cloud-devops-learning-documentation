@@ -1,0 +1,128 @@
+pipeline {
+agent any
+
+environment {
+    IMAGE_NAME = "python-jenkins-demo"
+    IMAGE_TAG = "latest"
+    EC2_USER = "ubuntu"
+    EC2_HOST = "13.201.12.255"
+    GITHUB_CREDENTIALS = "368107f9-da1a-4ba3-a25f-5edb024f41fe"
+    EC2_SSH_CREDENTIALS = "ec2-ssh-key"
+    APP_PORT = "5000"
+}
+
+stages {
+
+    stage('Install Dependencies') {
+        steps {
+            sh '''
+                sudo apt-get update
+                sudo apt-get install -y python3-venv python3-pip
+            '''
+        }
+    }
+
+    stage('Checkout') {
+        steps {
+            git branch: 'main',
+                url: 'https://github.com/Raghul-Manickam1/python-jenkins-demo.git',
+                credentialsId: "${GITHUB_CREDENTIALS}"
+        }
+    }
+
+    stage('Test') {
+        steps {
+            sh '''
+                rm -rf venv
+                python3 -m venv venv
+                . venv/bin/activate
+                pip install -r requirements.txt
+                pytest test_app.py
+            '''
+        }
+    }
+
+    stage('Build Docker') {
+        steps {
+            sh '''
+                docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
+            '''
+        }
+    }
+
+    stage('Test Docker') {
+        steps {
+            sh '''
+                docker stop ${IMAGE_NAME}-test || true
+                docker rm ${IMAGE_NAME}-test || true
+
+                docker run -d \
+                    --name ${IMAGE_NAME}-test \
+                    -p ${APP_PORT}:${APP_PORT} \
+                    ${IMAGE_NAME}:${IMAGE_TAG}
+
+                sleep 10
+
+                curl -f http://localhost:${APP_PORT}/
+
+                docker stop ${IMAGE_NAME}-test
+                docker rm ${IMAGE_NAME}-test
+            '''
+        }
+    }
+
+    stage('Save Image') {
+        steps {
+            sh '''
+                docker save ${IMAGE_NAME}:${IMAGE_TAG} -o ${IMAGE_NAME}.tar
+            '''
+        }
+    }
+
+    stage('Deploy') {
+        steps {
+            sshagent(credentials: ["${EC2_SSH_CREDENTIALS}"]) {
+                sh '''
+                    scp -o StrictHostKeyChecking=no \
+                        ${IMAGE_NAME}.tar \
+                        ${EC2_USER}@${EC2_HOST}:/home/${EC2_USER}/
+
+                    ssh -o StrictHostKeyChecking=no \
+                        ${EC2_USER}@${EC2_HOST} "
+                        docker load -i /home/${EC2_USER}/${IMAGE_NAME}.tar &&
+                        docker stop ${IMAGE_NAME} || true
+                        docker rm ${IMAGE_NAME} || true
+                        docker run -d \
+                            --name ${IMAGE_NAME} \
+                            --restart unless-stopped \
+                            -p ${APP_PORT}:${APP_PORT} \
+                            ${IMAGE_NAME}:${IMAGE_TAG}
+                        "
+                '''
+            }
+        }
+    }
+
+    stage('Verify') {
+        steps {
+            sshagent(credentials: ["${EC2_SSH_CREDENTIALS}"]) {
+                sh '''
+                    ssh -o StrictHostKeyChecking=no \
+                        ${EC2_USER}@${EC2_HOST} \
+                        "docker ps --filter name=${IMAGE_NAME}"
+                '''
+            }
+        }
+    }
+}
+
+post {
+    always {
+        sh '''
+            rm -rf venv
+            rm -f ${IMAGE_NAME}.tar
+        '''
+    }
+}
+
+}
