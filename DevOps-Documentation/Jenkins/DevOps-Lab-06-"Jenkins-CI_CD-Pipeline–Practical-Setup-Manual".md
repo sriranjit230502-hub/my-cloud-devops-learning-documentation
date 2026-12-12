@@ -8,7 +8,6 @@ Connect to the Jenkins EC2 instance from the local machine:
 ```bash
 sudo ssh -i "/path/to/key.pem" ubuntu@<pub-ip>
 ```
-
 ## 2. Update Ubuntu and Install Java 21
 
 Update the Ubuntu packages and install Java 21:
@@ -17,6 +16,7 @@ Update the Ubuntu packages and install Java 21:
 sudo apt update && sudo apt upgrade
 sudo apt install fontconfig openjdk-21-jre -y
 ```
+<img width="1920" height="1080" alt="Jenkins-01" src="https://github.com/user-attachments/assets/63d3d141-4d75-49ee-926e-755bf57f1740" />
 
 ## 3. Check Java and Add Jenkins Repository Key
 
@@ -55,6 +55,7 @@ Update the package list and install Jenkins:
 ```bash
 sudo apt update && sudo apt install jenkins -y
 ```
+<img width="952" height="960" alt="Jenkins-02" src="https://github.com/user-attachments/assets/4b1f311d-8acf-4887-a695-161b6eace834" />
 
 ## 5. Check Jenkins Status and Enable at Boot
 
@@ -83,6 +84,7 @@ Verify that Jenkins is listening on port 8080:
 ```bash
 sudo ss -tlnp | grep 8080
 ```
+<img width="937" height="638" alt="Jenkins-03" src="https://github.com/user-attachments/assets/0aa60b60-c9d8-4d62-8ecc-77340d83259a" />
 
 ## 7. Open and Configure Jenkins
 
@@ -91,12 +93,16 @@ Find the Jenkins server's EC2 public IP address and paste it into a browser URL 
 ```text
 http://YOUR-PUBLIC-IP:8080
 ```
+<img width="968" height="963" alt="Jenkins-04" src="https://github.com/user-attachments/assets/46df6cbb-f930-4e0d-a83f-45d9882cdd0c" />
 
 Use the following command to retrieve the initial administrator password:
 
 ```bash
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
+<img width="937" height="141" alt="Jenkins-05" src="https://github.com/user-attachments/assets/0ee29a1b-de26-418b-9a8c-719f7b8a1630" />
+
+<img width="965" height="962" alt="Jenkins-06" src="https://github.com/user-attachments/assets/f35ef31f-0453-4754-9b31-907f770584a4" />
 
 Enter the password in Jenkins.
 
@@ -104,6 +110,7 @@ Configure Jenkins:
 
 1. Create a username and password for the administrator account.
 2. Install Suggested Plugins.
+<img width="965" height="962" alt="Jenkins-07" src="https://github.com/user-attachments/assets/54547b7e-55ff-45d9-be8e-542b8fc286db" />
 
 ### Configure Build Executor Status
 
@@ -114,6 +121,14 @@ Navigate to:
 Change the threshold from `1GiB` to `250MiB`.
 
 Save the settings.
+
+<img width="961" height="404" alt="Jenkins-08" src="https://github.com/user-attachments/assets/62755069-8ad7-462f-8e29-ff0f5ac53d1c" />
+
+<img width="961" height="419" alt="Jenkins-09" src="https://github.com/user-attachments/assets/1cb34f67-a0b6-4a60-8443-29cd42c98724" />
+
+<img width="965" height="962" alt="Jenkins-10" src="https://github.com/user-attachments/assets/1eafcb3c-58b3-40a1-984c-4076329065c8" />
+
+<img width="965" height="962" alt="Jenkins-11" src="https://github.com/user-attachments/assets/d8680a07-812f-42c4-b53e-2e3f42651b50" />
 
 ### Install SSH Agent Plugin
 
@@ -127,11 +142,23 @@ Tick the restart option.
 
 After Jenkins restarts, sign in using the administrator username and password.
 
+<img width="966" height="428" alt="Jenkins-12" src="https://github.com/user-attachments/assets/017d6f8f-df4b-4d2c-811a-c3571e521ca3" />
+
+<img width="965" height="962" alt="Jenkins-13" src="https://github.com/user-attachments/assets/eeabe5b1-534b-4b92-b64b-196baadb68a9" />
+
+<img width="965" height="962" alt="Jenkins-14" src="https://github.com/user-attachments/assets/49fb95a3-0932-42e8-ac40-9827eabef558" />
+
+<img width="965" height="962" alt="Jenkins-15" src="https://github.com/user-attachments/assets/f4caac07-0081-463d-84e2-bbfab8d3df0c" />
+
 ## 8. Configure Jenkins Credentials
 
 Navigate to:
 
 `Homepage → Settings → Credentials → System → Global → Add Credentials`
+
+<img width="965" height="962" alt="Jenkins-16" src="https://github.com/user-attachments/assets/16c1586c-d9d0-494c-bd8c-702ac31475e8" />
+
+<img width="965" height="962" alt="Jenkins-17" src="https://github.com/user-attachments/assets/5dc3efc7-9beb-4255-bacc-f28657b107b9" />
 
 ### Add SSH Username with Private Key
 
