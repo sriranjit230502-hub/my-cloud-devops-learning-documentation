@@ -150,13 +150,14 @@ After Jenkins restarts, sign in using the administrator username and password.
 
 <img width="965" height="962" alt="Jenkins-15" src="https://github.com/user-attachments/assets/f4caac07-0081-463d-84e2-bbfab8d3df0c" />
 
+<img width="965" height="962" alt="Jenkins-16" src="https://github.com/user-attachments/assets/16c1586c-d9d0-494c-bd8c-702ac31475e8" />
 ## 8. Configure Jenkins Credentials
 
 Navigate to:
 
 `Homepage → Settings → Credentials → System → Global → Add Credentials`
 
-<img width="965" height="962" alt="Jenkins-16" src="https://github.com/user-attachments/assets/16c1586c-d9d0-494c-bd8c-702ac31475e8" />
+
 
 <img width="965" height="962" alt="Jenkins-17" src="https://github.com/user-attachments/assets/5dc3efc7-9beb-4255-bacc-f28657b107b9" />
 
