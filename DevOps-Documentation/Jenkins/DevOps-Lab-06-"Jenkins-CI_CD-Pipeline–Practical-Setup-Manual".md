@@ -188,13 +188,13 @@ Click Create.
 
 <img width="965" height="962" alt="Jenkins-22" src="https://github.com/user-attachments/assets/c6f6f389-215c-4192-a0da-c4d00ab71272" />
 
-<img width="965" height="962" alt="Jenkins-23" src="https://github.com/user-attachments/assets/d7014d34-89f4-4302-a22b-0665641c60a6" />
-
 ### Add GitHub Username and Password
 
 Select the credential type:
 
 `Username with password`
+
+<img width="965" height="962" alt="Jenkins-23" src="https://github.com/user-attachments/assets/d7014d34-89f4-4302-a22b-0665641c60a6" />
 
 Configure the following:
 
@@ -204,6 +204,8 @@ Configure the following:
 
 Click Create.
 
+<img width="965" height="962" alt="Jenkins-24" src="https://github.com/user-attachments/assets/192fd1c2-9399-431e-9bad-c2d666812ba8" />
+
 ## 9. Create a Jenkins Pipeline
 
 Navigate back to the Jenkins homepage.
@@ -212,6 +214,10 @@ Navigate back to the Jenkins homepage.
 2. Item Name: `python-pipeline`.
 3. Select item type: `Pipeline`.
 4. Click OK.
+
+<img width="965" height="962" alt="Jenkins-25" src="https://github.com/user-attachments/assets/3ce2bb60-8f52-4210-94c5-de553984377e" />
+
+<img width="965" height="962" alt="Jenkins-26" src="https://github.com/user-attachments/assets/148c04a8-9c0a-49c3-8365-7e3124147f24" />
 
 ### Configure Pipeline
 
@@ -228,6 +234,10 @@ Set the following:
 
 Click Save.
 
+<img width="965" height="962" alt="Jenkins-27" src="https://github.com/user-attachments/assets/59daa9cf-b3d3-4317-8136-5baeee6933ab" />
+
+<img width="965" height="962" alt="Jenkins-28" src="https://github.com/user-attachments/assets/4f36ea42-7563-4bae-82a7-445c5e11c976" />
+
 ## 10. Install Docker on the Webserver
 
 On the webserver, connect through SSH from the local machine.
@@ -238,13 +248,15 @@ Update Ubuntu and install Docker:
 sudo apt update && sudo apt upgrade
 sudo apt install -y docker.io
 ```
-
 Check the Docker version and enable the Docker service:
 
 ```bash
 docker --version
 sudo systemctl enable --now docker
 ```
+<img width="950" height="960" alt="Jenklns-29" src="https://github.com/user-attachments/assets/1473b016-cfc5-4f5f-8941-4daddf47c891" />
+
+<img width="950" height="460" alt="Jenkins-31" src="https://github.com/user-attachments/assets/662e2f28-6fbf-4210-acac-01f1174921c3" />
 
 ## 11. Install Docker on the Jenkins Server
 
@@ -272,6 +284,7 @@ Verify Docker access as the Jenkins user:
 ```bash
 sudo -u jenkins docker ps
 ```
+<img width="950" height="624" alt="Jenkins-30" src="https://github.com/user-attachments/assets/20ecbe0a-8054-48e1-9e3f-d5666ff6d8ad" />
 
 ## 12. Run the Jenkins Pipeline
 
@@ -280,6 +293,10 @@ Navigate to:
 `Jenkins → python-pipeline → Build Now`
 
 Verify that the build completes successfully.
+
+
+
+<img width="965" height="962" alt="Jenkins-33" src="https://github.com/user-attachments/assets/ea94d8cb-30c1-4b64-bf68-2e365450ad3c" />
 
 Paste the webserver's public IP address along with port number `5000` into the browser to view the application output.
 
