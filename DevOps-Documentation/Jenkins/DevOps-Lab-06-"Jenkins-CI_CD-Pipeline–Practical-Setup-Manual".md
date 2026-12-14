@@ -151,6 +151,7 @@ After Jenkins restarts, sign in using the administrator username and password.
 <img width="965" height="962" alt="Jenkins-15" src="https://github.com/user-attachments/assets/f4caac07-0081-463d-84e2-bbfab8d3df0c" />
 
 <img width="965" height="962" alt="Jenkins-16" src="https://github.com/user-attachments/assets/16c1586c-d9d0-494c-bd8c-702ac31475e8" />
+
 ## 8. Configure Jenkins Credentials
 
 Navigate to:
@@ -294,11 +295,13 @@ Navigate to:
 
 Verify that the build completes successfully.
 
-
+<img width="965" height="962" alt="Jenkins-32" src="https://github.com/user-attachments/assets/e34ebb58-43c6-4495-a8ee-71afdbff22d4" />
 
 <img width="965" height="962" alt="Jenkins-33" src="https://github.com/user-attachments/assets/ea94d8cb-30c1-4b64-bf68-2e365450ad3c" />
 
 Paste the webserver's public IP address along with port number `5000` into the browser to view the application output.
+
+<img width="965" height="962" alt="Jenkins-34" src="https://github.com/user-attachments/assets/71b5ada3-b0bc-4736-a64c-4b0d4e7b8902" />
 
 ## 13. Configure GitHub Webhook and Jenkins Pipeline Trigger
 
@@ -319,11 +322,17 @@ Ensure the pipeline configuration is:
 
 Click Save.
 
+<img width="965" height="962" alt="Jenkins-35" src="https://github.com/user-attachments/assets/1dc41624-ba8d-4240-a087-9964641977fb" />
+
 ### Configure GitHub Webhook
 
 Navigate to:
 
 `GitHub → Application Repository → Repository Settings → Webhooks → Add Webhook`
+
+<img width="968" height="971" alt="Jenkins-36" src="https://github.com/user-attachments/assets/c23a9a29-2af2-478e-b04c-b8b9779563cc" />
+
+<img width="968" height="971" alt="Jenkins-37" src="https://github.com/user-attachments/assets/4a704d6c-4f48-4cf4-a024-3ada0aad8cdd" />
 
 Configure the webhook:
 
@@ -334,14 +343,27 @@ Configure the webhook:
 
 Click Add webhook.
 
+<img width="968" height="971" alt="Jenkins-38" src="https://github.com/user-attachments/assets/03ccedbd-9164-4dc9-aafa-42bbd8ec34c3" />
+
 ## 14. Test the GitHub Webhook and Pipeline Trigger
 
 Edit the application output in both `app.py` and `test_app.py`.
 
+<img width="968" height="971" alt="Jenkins-39" src="https://github.com/user-attachments/assets/cd6fca95-bdcf-466c-87d3-d1b2b7103660" />
+
+<img width="968" height="971" alt="Jenkins-40" src="https://github.com/user-attachments/assets/b3e3ca3a-8890-4700-bb99-f51cb11663b7" />
+
+<img width="968" height="971" alt="Jenkins-41" src="https://github.com/user-attachments/assets/e31ee056-4c42-4458-8494-1f13b693f53b" />
+
 Verify the changes by refreshing the webserver's public IP page in the browser.
+
+<img width="956" height="962" alt="Jenkins-42" src="https://github.com/user-attachments/assets/be6c3657-bc4a-4d81-a7ff-cb16e58a4daf" />
 
 Navigate to:
 
 `Jenkins → python-pipeline → Build Now`
 
 Verify that the build completes successfully.
+
+<img width="956" height="962" alt="Jenkins-43" src="https://github.com/user-attachments/assets/67c7d7e5-93d4-4408-9a6e-0ea0f80346b4" />
+
