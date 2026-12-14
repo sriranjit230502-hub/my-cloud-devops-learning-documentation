@@ -657,9 +657,8 @@ output "lb_dns_name" {
   value       = aws_lb.main.dns_name
 }
 ```
-Check the AWS provider region, resource settings, variable values, and networking configuration.
 
-Confirm that the resources are intended for `ap-south-2`.
+> Check the AWS provider region, resource settings, variable values, and networking configuration. Confirm that the resources are intended for `ap-south-2`.
 
 ## 9. Initialize Terraform
 
@@ -727,9 +726,9 @@ After completing the lab, remove the Terraform-managed resources that are no lon
 terraform destroy
 ```
 
-Review the proposed deletions and type `yes` to confirm.
+_Review the proposed deletions and type `yes` to confirm._
 
-Verify that no unwanted billable resources remain in AWS.
+_Verify that no unwanted billable resources remain in AWS._
 
 **Note:** The S3 state bucket may remain after destruction. Delete it only when the state is no longer needed and any required state backup has been retained.
 
