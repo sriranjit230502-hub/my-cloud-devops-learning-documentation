@@ -161,11 +161,19 @@ Navigate to:
 
 <img width="965" height="962" alt="Jenkins-17" src="https://github.com/user-attachments/assets/5dc3efc7-9beb-4255-bacc-f28657b107b9" />
 
+<img width="961" height="575" alt="Jenkins-18" src="https://github.com/user-attachments/assets/914760f9-32f4-48ed-90b0-a7df59eb7fb9" />
+
+<img width="957" height="318" alt="Jenkins-19" src="https://github.com/user-attachments/assets/d6b23649-b01f-4956-9a8a-c72cf60ed865" />
+
+<img width="947" height="412" alt="Jenkins-20" src="https://github.com/user-attachments/assets/a165afed-f9a5-4e83-975e-2d227d3b8b2c" />
+
 ### Add SSH Username with Private Key
 
 Select the credential type:
 
 `SSH Username with Private Key`
+
+<img width="965" height="962" alt="Jenkins-21" src="https://github.com/user-attachments/assets/5c9aa332-a3c3-4842-9b74-e30146866906" />
 
 Configure the following:
 
@@ -177,6 +185,10 @@ Configure the following:
 **Note:** Use the webserver's key pair, not the Jenkins server's key pair.
 
 Click Create.
+
+<img width="965" height="962" alt="Jenkins-22" src="https://github.com/user-attachments/assets/c6f6f389-215c-4192-a0da-c4d00ab71272" />
+
+<img width="965" height="962" alt="Jenkins-23" src="https://github.com/user-attachments/assets/d7014d34-89f4-4302-a22b-0665641c60a6" />
 
 ### Add GitHub Username and Password
 
