@@ -12,19 +12,13 @@ sudo mv terraform-ecs /opt/terraform-ecs
 cd /opt/terraform-ecs
 ```
 
-Update the package lists and upgrade installed packages:
+- Update the package lists and upgrade installed packages:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-Verify that the following files exist:
-
-- `backend.tf`
-- `main.tf`
-- `outputs.tf`
-- `terraform.tfvars`
-- `variables.tf`
+_Verify that the following files exist: `backend.tf`, `main.tf`, `outputs.tf`, `terraform.tfvars` & `variables.tf`_
 
 ### Update Packages and Install Required Utilities
 
@@ -36,13 +30,13 @@ sudo apt install -y unzip curl gnupg wget
 
 ## 2. Install AWS CLI v2
 
-Check whether AWS CLI is installed:
+**Check whether AWS CLI is installed:**
 
 ```bash
 aws --version
 ```
 
-If it is not installed, download and install AWS CLI v2.
+* If it is not installed, download and install AWS CLI v2.
 
 ```bash
 cd ~/Downloads
@@ -59,7 +53,7 @@ aws --version
 
 ## 3. Configure AWS CLI
 
-Configure the credentials for the Terraform IAM user:
+**Configure the credentials for the Terraform IAM user:**
 
 ```bash
 aws configure
@@ -77,19 +71,30 @@ aws sts get-caller-identity
 aws configure get region
 ```
 
-Confirm that the identity corresponds to the intended IAM user and the region is `ap-south-2`.
+> Confirm that the identity corresponds to the intended IAM user and the region is `ap-south-2`.
 
 ## 4. Create an IAM User for Terraform
 
 1. Open AWS Console → IAM → Users → Create user.
+
 2. Enter `Terraform` as the username.
+
+
 3. Select **Attach policies directly** and attach `AdministratorAccess` as specified for this lab.
+
+
 4. Create the user.
+
+
 5. Open the user's **Security credentials** tab.
+
+
 6. Create an access key for command-line usage.
+
+
 7. Store the access key and secret key securely.
 
-**Note:** `AdministratorAccess` grants extensive permissions. Use least-privilege permissions for production workloads.
+> **Note:** `AdministratorAccess` grants extensive permissions. Use least-privilege permissions for production workloads.
 
 ## 5. Install Terraform
 
@@ -107,15 +112,11 @@ echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://
 
 ### Install Terraform
 
-Update package lists:
+Update package lists & Install Terraform:
 
 ```bash
 sudo apt update
-```
 
-Install Terraform:
-
-```bash
 sudo apt install -y terraform
 ```
 
@@ -127,7 +128,9 @@ terraform version
 
 ## 6. Create the S3 State Bucket
 
-Choose a globally unique S3 bucket name. Replace `YOUR-UNIQUE-BUCKET-NAME` in all commands with the same available name.
+* Choose a globally unique S3 bucket name. 
+
+> _Replace `YOUR-UNIQUE-BUCKET-NAME` in all commands with the same available name._
 
 ### Create the Bucket
 
@@ -177,11 +180,9 @@ Open the backend configuration:
 nano backend.tf
 ```
 
-Update the S3 backend configuration to use the created bucket and region `ap-south-2`.
+- Update the S3 backend configuration to use the created bucket and desired region, _here_ `ap-south-2`. Preserve the existing state key and other required settings.
 
-Preserve the existing state key and other required settings.
-
-Save and close the file.
+- '_Save and close_' the file.
 
 **Note:** Ensure that the backend configuration matches the actual bucket name. The S3 backend bucket must exist before initialization.
 
@@ -674,7 +675,7 @@ Initialize Terraform:
 terraform init
 ```
 
-Terraform initializes the working directory, downloads the required providers, and configures the backend.
+- Terraform initializes the working directory, downloads the required providers, and configures the backend.
 
 ## 10. Validate the Configuration
 
@@ -682,7 +683,7 @@ Terraform initializes the working directory, downloads the required providers, a
 terraform validate
 ```
 
-Confirm that the configuration passes validation before proceeding.
+- Confirm that the configuration passes validation before proceeding.
 
 ## 11. Review the Execution Plan
 
@@ -690,7 +691,7 @@ Confirm that the configuration passes validation before proceeding.
 terraform plan
 ```
 
-Review the proposed resources, configuration changes, and potential AWS costs.
+- Review the proposed resources, configuration changes, and potential AWS costs.
 
 ## 12. Deploy the Infrastructure
 
@@ -698,9 +699,9 @@ Review the proposed resources, configuration changes, and potential AWS costs.
 terraform apply
 ```
 
-Review the execution plan and type `yes` when prompted to approve deployment.
+> Review the execution plan and type `yes` when prompted to approve deployment.
 
-Terraform provisions the AWS resources defined in the configuration, including ECS and Fargate components.
+- Terraform provisions the AWS resources defined in the configuration, including ECS and Fargate components.
 
 ## 13. Verify the Deployment
 
@@ -710,13 +711,7 @@ Display Terraform outputs:
 terraform output
 ```
 
-Verify the deployment in the AWS Console, including:
-
-- ECS cluster
-- ECS service
-- Running tasks
-- Networking
-- Application access, where configured
+> Verify the deployment in the AWS Console, including: ECS cluster, ECS service, Running tasks, Networking, and Application access where configured
 
 ## 14. Destroy the Infrastructure
 
@@ -726,17 +721,15 @@ After completing the lab, remove the Terraform-managed resources that are no lon
 terraform destroy
 ```
 
-_Review the proposed deletions and type `yes` to confirm._
-
-_Verify that no unwanted billable resources remain in AWS._
+> _Review the proposed deletions and type `yes` to confirm. Verify that no unwanted billable resources remain in AWS._
 
 **Note:** The S3 state bucket may remain after destruction. Delete it only when the state is no longer needed and any required state backup has been retained.
 
 ## Important Notes
 
-- AWS region: `ap-south-2` (Hyderabad).
-- Keep AWS access keys and secret keys confidential.
-- Use a globally unique S3 bucket name.
-- Review the Terraform plan before applying changes.
-- ECS Fargate tasks, load balancers, NAT gateways, and other resources may incur charges while provisioned.
-- Confirm that cleanup is complete after destroying the lab infrastructure.
+> - AWS region: `ap-south-2` (Hyderabad).
+> - Keep AWS access keys and secret keys confidential.
+> - Use a globally unique S3 bucket name.
+> - Review the Terraform plan before applying changes.
+> - ECS Fargate tasks, load balancers, NAT gateways, and other resources may incur charges while provisioned.
+> - Confirm that cleanup is complete after destroying the lab infrastructure.
