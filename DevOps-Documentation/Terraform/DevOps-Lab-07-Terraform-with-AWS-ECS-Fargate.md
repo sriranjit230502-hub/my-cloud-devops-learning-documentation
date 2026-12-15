@@ -20,6 +20,8 @@ sudo apt update && sudo apt upgrade -y
 
 _Verify that the following files exist: `backend.tf`, `main.tf`, `outputs.tf`, `terraform.tfvars` & `variables.tf`_
 
+<img width="916" height="302" alt="Terraform-01" src="https://github.com/user-attachments/assets/24121f69-d863-4b10-ae4e-0af002333b4a" />
+
 ### Update Packages and Install Required Utilities
 
 Install the required utilities if they are not already installed:
@@ -35,6 +37,7 @@ sudo apt install -y unzip curl gnupg wget
 ```bash
 aws --version
 ```
+<img width="708" height="112" alt="Terraform-10" src="https://github.com/user-attachments/assets/b1a1d2de-20bb-4cf7-9914-d6354ae1e2cd" />
 
 * If it is not installed, download and install AWS CLI v2.
 
@@ -70,6 +73,7 @@ Verify the configuration:
 aws sts get-caller-identity
 aws configure get region
 ```
+<img width="808" height="461" alt="Terraform-09" src="https://github.com/user-attachments/assets/e8b11008-5096-491d-80c1-f28d1b6caf21" />
 
 > Confirm that the identity corresponds to the intended IAM user and the region is `ap-south-2`.
 
@@ -79,18 +83,27 @@ aws configure get region
 
 2. Enter `Terraform` as the username.
 
+<img width="969" height="451" alt="Terraform-02" src="https://github.com/user-attachments/assets/c7b87004-980c-4ac8-875d-e54cc301b30a" />
 
 3. Select **Attach policies directly** and attach `AdministratorAccess` as specified for this lab.
 
+<img width="955" height="519" alt="Terraform-03" src="https://github.com/user-attachments/assets/2b8cc3b9-86d2-42a5-928c-40fe66cec4dd" />
 
 4. Create the user.
 
+<img width="969" height="615" alt="Terraform-04" src="https://github.com/user-attachments/assets/c728e4f0-3017-4499-82f1-d9b8d5a54011" />
 
 5. Open the user's **Security credentials** tab.
 
+<img width="818" height="575" alt="Terraform-05" src="https://github.com/user-attachments/assets/e75fc02a-f23a-4f88-81be-41d5f7483fa4" />
 
 6. Create an access key for command-line usage.
 
+<img width="703" height="793" alt="Terraform-06" src="https://github.com/user-attachments/assets/88368819-913a-4a30-9869-3dcf628738fd" />
+
+<img width="707" height="341" alt="Terraform-07" src="https://github.com/user-attachments/assets/f8a2699a-69b8-4507-b53a-b85259fae434" />
+
+<img width="829" height="593" alt="Terraform-08" src="https://github.com/user-attachments/assets/391d8fb3-35f9-4cf6-9a5a-21eb2ced06e0" />
 
 7. Store the access key and secret key securely.
 
@@ -125,6 +138,7 @@ Verify the installation:
 ```bash
 terraform version
 ```
+<img width="642" height="167" alt="Terraform-11" src="https://github.com/user-attachments/assets/dc6eec65-3671-40b8-8239-00e2461012a8" />
 
 ## 6. Create the S3 State Bucket
 
@@ -142,6 +156,7 @@ aws s3api create-bucket \
 --region ap-south-2 \
 --create-bucket-configuration LocationConstraint=ap-south-2
 ```
+<img width="668" height="167" alt="Terraform-12" src="https://github.com/user-attachments/assets/5dc02202-2b97-48b0-afb1-86d49c5695a8" />
 
 ### Enable Versioning
 
@@ -150,6 +165,7 @@ aws s3api put-bucket-versioning \
 --bucket YOUR-UNIQUE-BUCKET-NAME \
 --versioning-configuration Status=Enabled
 ```
+<img width="716" height="67" alt="Terraform-13" src="https://github.com/user-attachments/assets/a9d88178-000a-480a-afe3-2494f41ebf5d" />
 
 ### Block Public Access
 
@@ -159,32 +175,36 @@ aws s3api put-public-access-block \
 --public-access-block-configuration \
 BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 ```
+<img width="868" height="85" alt="Terraform-14" src="https://github.com/user-attachments/assets/bc7cbe27-a0b2-44ad-9b54-be22ed4f24e4" />
 
 ### Verify the Bucket
 
 ```bash
 aws s3api head-bucket --bucket YOUR-UNIQUE-BUCKET-NAME
 ```
+<img width="723" height="204" alt="Terraform-15" src="https://github.com/user-attachments/assets/7715451b-1bb2-443b-bcb0-76b4b1662635" />
 
 ## 7. Configure the Terraform Backend
 
-Navigate to the project directory:
+- Navigate to the project directory:
 
 ```bash
 cd /opt/terraform-ecs
 ```
-
-Open the backend configuration:
+- Open the backend configuration:
 
 ```bash
 nano backend.tf
 ```
+<img width="562" height="53" alt="Terraform-17" src="https://github.com/user-attachments/assets/c31cf96b-5cc8-4bbf-a724-4997896556ee" />
 
 - Update the S3 backend configuration to use the created bucket and desired region, _here_ `ap-south-2`. Preserve the existing state key and other required settings.
 
+<img width="436" height="255" alt="Terraform-16" src="https://github.com/user-attachments/assets/6d4f04da-ee98-4aa1-9278-3d2594fa300f" />
+
 - '_Save and close_' the file.
 
-**Note:** Ensure that the backend configuration matches the actual bucket name. The S3 backend bucket must exist before initialization.
+> **Note:** _Ensure that the backend configuration matches the actual bucket name. The S3 backend bucket must exist before initialization._
 
 ## 8. Review Terraform Configuration
 
@@ -674,6 +694,7 @@ Initialize Terraform:
 ```bash
 terraform init
 ```
+<img width="847" height="576" alt="Terraform-18" src="https://github.com/user-attachments/assets/5954c789-d6fc-4717-8eef-4c21b7bda785" />
 
 - Terraform initializes the working directory, downloads the required providers, and configures the backend.
 
@@ -682,6 +703,7 @@ terraform init
 ```bash
 terraform validate
 ```
+<img width="576" height="50" alt="Terraform-19" src="https://github.com/user-attachments/assets/b8ad064e-3baa-4830-bc32-241677d822ac" />
 
 - Confirm that the configuration passes validation before proceeding.
 
@@ -690,6 +712,29 @@ terraform validate
 ```bash
 terraform plan
 ```
+<img width="962" height="1050" alt="Terraform-20" src="https://github.com/user-attachments/assets/8c1eb5f2-d7d1-49df-bcbf-41f6405a2e4e" />
+
+<img width="962" height="1050" alt="Terraform-21" src="https://github.com/user-attachments/assets/7e399b60-a414-43b8-aac2-21a566c9876f" />
+
+<img width="962" height="1050" alt="Terraform-22" src="https://github.com/user-attachments/assets/39c308db-bb12-469c-9ad8-5d9896463145" />
+
+<img width="962" height="1050" alt="Terraform-23" src="https://github.com/user-attachments/assets/e0ad1f13-174c-4808-9819-bcdc2603a945" />
+
+<img width="962" height="1050" alt="Terraform-24" src="https://github.com/user-attachments/assets/46e51c34-8792-46a3-b80d-2f40e4268e3c" />
+
+<img width="962" height="1050" alt="Terraform-25" src="https://github.com/user-attachments/assets/155df36b-d1d4-428f-8d49-8c50324cbd32" />
+
+<img width="962" height="1050" alt="Terraform-26" src="https://github.com/user-attachments/assets/97be2bcb-f3a6-4105-b43b-d605dd9799b5" />
+
+<img width="962" height="1050" alt="Terraform-27" src="https://github.com/user-attachments/assets/f9b34401-f16f-4718-96ef-fce9a9817460" />
+
+<img width="962" height="1050" alt="Terraform-28" src="https://github.com/user-attachments/assets/6b682e63-a23a-47b5-9a17-13130a140e1e" />
+
+<img width="962" height="1050" alt="Terraform-29" src="https://github.com/user-attachments/assets/be6f44fb-e677-42fc-91a7-16899b192354" />
+
+<img width="962" height="1050" alt="Terraform-30" src="https://github.com/user-attachments/assets/73f13f3c-580a-45d8-b224-3ff5a45c7f6e" />
+
+<img width="960" height="761" alt="Terraform-31" src="https://github.com/user-attachments/assets/fefece71-336a-46af-bdcb-29ff0e9aace5" />
 
 - Review the proposed resources, configuration changes, and potential AWS costs.
 
@@ -698,6 +743,11 @@ terraform plan
 ```bash
 terraform apply
 ```
+<img width="921" height="592" alt="Terraform-32" src="https://github.com/user-attachments/assets/e3187ddd-91ad-4656-8542-f2004d60d8e5" />
+
+<img width="962" height="1050" alt="Terraform-33" src="https://github.com/user-attachments/assets/8f8eefda-d986-434b-8451-58a82ad5774c" />
+
+<img width="994" height="605" alt="Terraform-34" src="https://github.com/user-attachments/assets/c04ee5a2-b856-47e4-a1d4-6a1c71c2258c" />
 
 > Review the execution plan and type `yes` when prompted to approve deployment.
 
@@ -710,6 +760,7 @@ Display Terraform outputs:
 ```bash
 terraform output
 ```
+<img width="598" height="83" alt="Terraform-35" src="https://github.com/user-attachments/assets/dbc6ea58-5759-4381-b759-9f75c598c3fe" />
 
 > Verify the deployment in the AWS Console, including: ECS cluster, ECS service, Running tasks, Networking, and Application access where configured
 
@@ -720,8 +771,11 @@ After completing the lab, remove the Terraform-managed resources that are no lon
 ```bash
 terraform destroy
 ```
+<img width="1000" height="1050" alt="Terraform-36" src="https://github.com/user-attachments/assets/53492bfd-83a0-4350-b20d-92ecc2d7ef68" />
 
 > _Review the proposed deletions and type `yes` to confirm. Verify that no unwanted billable resources remain in AWS._
+
+<img width="1000" height="1050" alt="Terraform-37" src="https://github.com/user-attachments/assets/391850bc-c353-4b3b-9f55-3d1f6507d97a" />
 
 **Note:** The S3 state bucket may remain after destruction. Delete it only when the state is no longer needed and any required state backup has been retained.
 
